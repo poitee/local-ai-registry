@@ -1,0 +1,51 @@
+{
+  "id": "gufo-rocm-qwen4-35b-a3b-q8-0-mtp-vision-128k-radeon-8060s-128gb",
+  "kind": "host",
+  "engine": "gufo",
+  "about": "Qwen4-35B-A3B (GGUF Q8_0 + native Q8_0 MTP + BF16 vision, 128K context, 3 concurrent sessions) on Gufo ROCm 10.1 (gfx1151, Strix Halo 128 GB unified memory) with BF16->Q8_0 HC mixer upload (#1631), Q8_0 WMMA routed MoE prefill (#1645), WGP-mode Q8_0 routed MoE decode (#1646), and ggml-org template support (#1648).",
+  "command": [
+    "./build/release/gufo",
+    "serve",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8400",
+    "llm",
+    "--model",
+    "models/Qwen4-35B-A3B-Q8_0.gguf",
+    "--served-model-name",
+    "qwen4-gufo",
+    "--sessions",
+    "3",
+    "--context",
+    "131072",
+    "--speculative",
+    "mtp",
+    "--mtp-model",
+    "models/mtp-Qwen4-35B-A3B-Q8_0.gguf",
+    "--mmproj",
+    "models/mmproj-Qwen4-35B-A3B-BF16.gguf"
+  ],
+  "install": "https://github.com/poitee/gufo/tree/be27b0a2bf919b605323c7cab8f6507432bea14f",
+  "env": {},
+  "port": 8400,
+  "weights": [
+    {
+      "repo": "ggml-org/Qwen4-35B-A3B-GGUF",
+      "revision": "06c1bf24df22f0045948928730f4ac8169a81f30",
+      "at": "models",
+      "layout": "dir",
+      "files": [
+        "Qwen4-35B-A3B-Q8_0.gguf",
+        "mtp-Qwen4-35B-A3B-Q8_0.gguf",
+        "mmproj-Qwen4-35B-A3B-BF16.gguf"
+      ]
+    }
+  ],
+  "ctx": 131072,
+  "seqs": 3,
+  "vision": true,
+  "backend": "amd-rocm",
+  "setup": "Linux on AMD Strix Halo (Ryzen AI MAX+ 395 / Radeon 8060S gfx1151, 128 GB unified LPDDR5X-8000, ROCm 10.1). Build gufo from the pinned commit (gufo-org/gufo@816c2f8 + PRs #1631, #1645, #1646, #1647, #1648) with `nix develop .#packages.x86_64-linux.default --command cmake -S . -B build/release -G Ninja $cmakeFlags -DGUFO_EXTENSIONS=qwen4_35b_a3b -DGUFO_EXTENSIONS_FROM_LOCK=OFF && cmake --build build/release --target gufo`. Peak unified memory during 128K context and 3 concurrent sessions is 54.2 GiB.",
+  "source": "https://github.com/poitee/gufo/tree/be27b0a2bf919b605323c7cab8f6507432bea14f"
+}

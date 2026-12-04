@@ -942,6 +942,17 @@
       "aa": {
         "of": "qwen3.5-9b"
       }
+    },
+    "qwen4-35b-a3b": {
+      "family": "qwen",
+      "name": "Qwen4-35B-A3B",
+      "released": "2026-12-03",
+      "reasoning": true,
+      "vision": true,
+      "about": "Alibaba's Qwen4 35B-A3B hybrid DeltaNet + GQA mixture-of-experts model with hyper-connections, per-layer embeddings, native MTP head, and vision encoder.",
+      "good_for": "Fast local coding agents, reasoning, tool calling, vision, and 128K+ long context on unified-memory and high-VRAM GPUs",
+      "logo": "qwen",
+      "hf": "Qwen/Qwen4-35B-A3B"
     }
   },
   "builds": {
@@ -1511,6 +1522,10 @@
     "ggml-org/Inkling-2-Mini-GGUF@e8a2cecf0e78914f07cc27b9be711a9b2c7561d9": {
       "format": "GGUF · IQ4_NL (experts in RAM)",
       "size_gb": 17.628
+    },
+    "ggml-org/Qwen4-35B-A3B-GGUF@06c1bf24df22f0045948928730f4ac8169a81f30": {
+      "format": "GGUF · Q8_0 + MTP + BF16 vision",
+      "size_gb": 58.04
     }
   }
 }

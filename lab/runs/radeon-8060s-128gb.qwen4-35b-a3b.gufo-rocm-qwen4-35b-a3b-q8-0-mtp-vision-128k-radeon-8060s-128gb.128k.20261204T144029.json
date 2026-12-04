@@ -1,0 +1,83 @@
+{
+ "recipe": {
+  "model": "qwen4-35b-a3b",
+  "weights": "ggml-org/Qwen4-35B-A3B-GGUF@06c1bf24df22f0045948928730f4ac8169a81f30",
+  "engine": "gufo-rocm-qwen4-35b-a3b-q8-0-mtp-vision-128k-radeon-8060s-128gb@e7d8397b6ab7",
+  "set": {},
+  "card": "radeon-8060s-128gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "AMD Radeon 8060S (owner: strix, Ryzen AI MAX+ 395 128GB, ROCm 10.1 GFX1151)"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-04",
+  "on": "owner",
+  "gpu": "AMD Radeon 8060S (owner: strix, Ryzen AI MAX+ 395 128GB, ROCm 10.1 GFX1151)",
+  "launch_sha256": "74c10d36bf710057106b874b0609ef2431f082be751a4eaa4210b6375114f237",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 44.9,
+  "prefill": 2191,
+  "served": "qwen4-gufo"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--speculative",
+   "mtp",
+   "--mtp-model",
+   "models/mtp-Qwen4-35B-A3B-Q8_0.gguf"
+  ],
+  "chat": {
+   "content": "Red, Yellow, Blue\n\n(These are the traditional primaries used in art/painting. In light, the primaries are Red, Green, Blue; in printing, Cyan, Magenta, Yellow.)",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 111,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_8iou0z6co66ylnxzwcpp",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     }
+    }
+   ],
+   "reply": "rent weather in Paris:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n- **Code:** `d21795eb`\n\nI've repeated the code the tool returned, as you asked. Let me know if you'd like the weather anywhere else!",
+   "code": "d21795eb",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 239
+  },
+  "context": {
+   "prompt_tokens": 106264,
+   "seconds": 48.5,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 25.8,
+   "tokens_in_window": 1157,
+   "tokens_total": 1157,
+   "seconds_total": 25.9,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 2191,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
